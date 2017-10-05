@@ -1,6 +1,6 @@
 1. Download the source code from this repository and add the `EncompassRest` project file to your Visual Studio 2017 solution. This will be simpler when the NuGet package gets published and will support older Visual Studio versions.
 2. [Create an async method](#create-an-async-method) in your consuming code.
-3. [Create an `EncompasRestClient` object](#create-an-encompasrestclient-object).
+3. [Create an `EncompassRestClient` object](#create-an-encompassrestclient-object).
 4. [Use `EncompassRestClient` object](#use-encompassrestclient-object) to make API calls.
 
 ## Create an async method
@@ -35,7 +35,7 @@ public void Main()
 }
 ```
 
-## Create an `EncompasRestClient` object
+## Create an `EncompassRestClient` object
 The `EncompassRestClient` class implements `IDisposable` so it is recommended to use `using` statements to automatically dispose of the object.
 ### From User Credentials
 ```c#
