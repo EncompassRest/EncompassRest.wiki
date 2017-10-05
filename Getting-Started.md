@@ -46,16 +46,20 @@ using (var client = await EncompassRestClient.CreateFromUserCredentialsAsync("ap
 ```
 
 ### From Authorization Code
+```c#
 using (var client = await EncompassRestClient.CreateFromAuthorizationCodeAsync("apiClientId", "apiSecret", "redirectUri", "authorizationCode"))
 {
     // use client
 }
+```
 
 ### From Access Token
+```c#
 using (var client = EncompassRestClient.CreateFromAccessToken("apiClientId", "apiSecret", "accessToken"))
 {
     // use client
 }
+```
 
 ## Use `EncompassRestClient` object
 Use the various properties on `EncompassRestClient` such as `Loans`, `Schema`, `Webhook`, `Pipeline`, and `BatchUpdate`.
