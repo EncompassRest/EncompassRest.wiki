@@ -1,6 +1,6 @@
 # EncompassRestClient
 
-Used to create a new connection to The Encompass Rest API.  
+Used to create and manage the connection to The Encompass Rest API, and the associated functionality.
 
 ## Prototypes
 ```c#
