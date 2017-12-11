@@ -21,7 +21,7 @@ public Pipeline Pipeline;
 public BatchUpdate BatchUpdate;
 public BorrowerContacts BorrowerContacts;
 public BusinessContacts BusinessContacts;
-public ResourceLocks ResourceLocks;
+//public ResourceLocks ResourceLocks;
 public GlobalCustomDataObjects GlobalCustomDataObjects;
 public Users.Users Users;
 ```
