@@ -69,7 +69,7 @@ using (var client = EncompassRestClient.CreateFromAccessToken("apiClientId", "ap
 ```
 
 ### Use `EncompassRestClient` object
-Use the various properties on `EncompassRestClient` such as `Loans`, `Schema`, `Webhook`, `Pipeline`, and `BatchUpdate` to make Encompass API calls.
+Use the various properties on [[EncompassRestClient|EncompassRestClient]] such as `Loans`, `Schema`, `Webhook`, `Pipeline`, and `BatchUpdate` to make Encompass API calls.
 
 ---
 
