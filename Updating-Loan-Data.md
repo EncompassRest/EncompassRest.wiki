@@ -29,6 +29,9 @@ var lastModified = batchUpdateStatus.LastModified;
 ```
 
 ## Loan Update
+
+Updates a single loan.
+
 ### Example
 ```c#
 var pipeline = await client.Pipeline.ViewPipelineAsync(
