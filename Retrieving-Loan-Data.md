@@ -56,3 +56,5 @@ foreach (var data in pipeline)
     var borrowerLastName = loan.CurrentApplication.Borrower.LastName;
 }
 ```
+
+This will retrieve the entire loan so you may want to specify only the loan entities you need in the `GetLoanAsync` call.
