@@ -12,7 +12,7 @@ Keep the following points in mind when working with batch updates:
 
 ### Example
 
-Submit Batch Update Request
+#### Submit Batch Update Request
 ```c#
 var requestId = await client.BatchUpdate.UpdateLoansAsync(
     new BatchUpdateParameters(
@@ -21,7 +21,7 @@ var requestId = await client.BatchUpdate.UpdateLoansAsync(
         new[] { new FieldValuePair("Fields.CX.ABC", "J") }));
 ```
 
-Check Batch Update Status
+#### Check Batch Update Status
 ```c#
 var batchUpdateStatus = await client.BatchUpdate.GetStatusAsync(requestId);
 var status = batchUpdateStatus.Status;
