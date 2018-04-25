@@ -11,14 +11,14 @@ Keep the following points in mind when working with batch updates:
 * Calculations are not performed, regardless of whether they are standard Encompass calculations or custom field calculations.
 
 ### Example
-
 #### Submit Batch Update Request
 ```c#
 var requestId = await client.BatchUpdate.UpdateLoansAsync(
     new BatchUpdateParameters(
         new DateFieldFilter("Fields.3142", OrdinalFieldMatchType.GreaterThanOrEquals, new DateTime(2018, 1, 1))
             .And(new StringFieldFilter(CanonicalLoanField.LoanProgram, StringFieldMatchType.Contains, "Jumbo")),
-        new[] { new FieldValuePair("Fields.CX.ABC", "J") }));
+        new[] { new FieldValuePair("Fields.CX.ABC", "J")
+                new FieldValuePair("Fields.934", true) }));
 ```
 
 #### Check Batch Update Status
@@ -32,18 +32,19 @@ var lastModified = batchUpdateStatus.LastModified;
 
 Updates a single loan.
 
-### Example
+### Examples
+#### Updating loan data through entity properties
 ```c#
-var pipeline = await client.Pipeline.ViewPipelineAsync(
-    new PipelineParameters(
-        new DateFieldFilter("Fields.3142", OrdinalFieldMatchType.GreaterThanOrEquals, new DateTime(2018, 1, 1))
-            .And(new StringFieldFilter(CanonicalLoanField.LoanProgram, StringFieldMatchType.Contains, "Jumbo"))));
-foreach (var data in pipeline)
-{
-    await client.Loans.UpdateLoanAsync(
-        new Loan(client, data.LoanGuid)
-        {
-            CustomFields = new[] { new CustomField { FieldName = "CX.ABC", StringValue = "J" } }
-        });
-}
+var loan = new Loan(client, loanGuid);
+loan.CustomFields.Add(new CustomField { FieldName = "CX.ABC", StringValue = "J" });
+loan.FirstTimeHomebuyersIndicator = true;
+await client.Loans.UpdateLoanAsync(loan);
+```
+
+#### Updating loan data by field id's
+```c#
+var loan = new Loan(client, loanGuid);
+loan.Fields["CX.ABC"].Value = "J";
+loan.Fields["934"].Value = true;
+await client.Loans.UpdateLoanAsync(loan);
 ```
