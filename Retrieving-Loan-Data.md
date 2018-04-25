@@ -43,7 +43,7 @@ for (var i = 0; i < cursor.Count;)
 ## Loan Retrieval
 Retrieves the loan data for a single loan.
 
-### Example
+### Examples
 #### Retrieve loan data through entity properties
 ```C#
 var loan = await client.Loans.GetLoanAsync(loanGuid);
