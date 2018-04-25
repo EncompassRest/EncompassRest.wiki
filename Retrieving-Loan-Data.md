@@ -41,13 +41,21 @@ for (var i = 0; i < cursor.Count;)
 ```
 
 ## Loan Retrieval
-Retrieves all the loan data for a single loan.
+Retrieves the loan data for a single loan.
 
 ### Example
+#### Retrieve loan data through entity properties
 ```C#
 var loan = await client.Loans.GetLoanAsync(loanGuid);
 var loanNumber = loan.LoanNumber;
 var borrowerLastName = loan.CurrentApplication.Borrower.LastName;
+```
+
+#### Retrieve loan data by field id's
+```C#
+var loan = await client.Loans.GetLoanAsync(loanGuid);
+var loanNumber = loan.Fields["364"].ToString();
+var borrowerLastName = loan.Fields["4002"].ToString();
 ```
 
 This will retrieve the entire loan so you may want to specify only the loan entities you need in the `GetLoanAsync` call.
