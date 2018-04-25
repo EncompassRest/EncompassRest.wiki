@@ -2,6 +2,7 @@ Many Encompass string fields specify a list of allowed values the field can take
 
 The `StringEnumValue<TEnum>` type is essentially a string wrapper type that is also implicitly convertible to and from a string or the specified `TEnum` type argument. What this means is that a `StringEnumValue<TEnum>` property can be set either by a string value or an enum value. The unit test below shows this with `Loan`'s `StringEnumValue<Channel> Channel` property.
 
+#### Getting and Setting a `StringEnumValue<TEnum>` property
 ```c#
 var loan = new Loan();
 loan.Channel = Channel.BankedRetail; // implicit conversion from Channel?
@@ -19,6 +20,7 @@ Assert.IsTrue(Channel.BankedWholesale == loan.Channel); // implicit conversion t
 
 It even supports string values that are not in the current list of options in case the enum doesn't contain all available options. In this case the object's enum value is `null` as it's not a value contained in the enum. You can see this in the unit test below.
 
+#### Getting and Setting a `StringEnumValue<TEnum>` property to an option not in enum
 ```c#
 loan.Channel = "Future option"; // implicit conversion from string
 Assert.IsTrue("Future option" == loan.Channel.Value);
