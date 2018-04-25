@@ -30,7 +30,7 @@ var lastModified = batchUpdateStatus.LastModified;
 
 ## Loan Update
 
-Updates a single loan.
+Updates loan data for a single loan.
 
 ### Examples
 #### Updating loan data through entity properties
