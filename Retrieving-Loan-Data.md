@@ -45,16 +45,9 @@ Retrieves all the loan data for a single loan.
 
 ### Example
 ```C#
-var pipeline = await client.Pipeline.ViewPipelineAsync(
-    new PipelineParameters(
-        new NumericFieldFilter(CanonicalLoanField.LoanAmount, OrdinalFieldMatchType.GreaterThan, 200000M)));
-foreach (var data in pipeline)
-{
-    var loanGuid = data.LoanGuid;
-    var loan = await client.Loans.GetLoanAsync(loanGuid);
-    var loanNumber = loan.LoanNumber;
-    var borrowerLastName = loan.CurrentApplication.Borrower.LastName;
-}
+var loan = await client.Loans.GetLoanAsync(loanGuid);
+var loanNumber = loan.LoanNumber;
+var borrowerLastName = loan.CurrentApplication.Borrower.LastName;
 ```
 
 This will retrieve the entire loan so you may want to specify only the loan entities you need in the `GetLoanAsync` call.
