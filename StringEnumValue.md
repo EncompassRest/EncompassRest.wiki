@@ -4,13 +4,13 @@ The `StringEnumValue<TEnum>` type is essentially a string wrapper type that is a
 
 ```c#
 var loan = new Loan();
-loan.Channel = Channel.BankedRetail;
+loan.Channel = Channel.BankedRetail; // implicit conversion from Channel?
 Assert.IsTrue("Banked - Retail" == loan.Channel.Value);
 Assert.IsTrue("Banked - Retail" == loan.Channel); // implicit conversion to string
 Assert.IsTrue(Channel.BankedRetail == loan.Channel.EnumValue);
 Assert.IsTrue(Channel.BankedRetail == loan.Channel); // implicit conversion to Channel?
 
-loan.Channel = "Banked - Wholesale";
+loan.Channel = "Banked - Wholesale"; // implicit conversion from string
 Assert.IsTrue("Banked - Wholesale" == loan.Channel.Value);
 Assert.IsTrue("Banked - Wholesale" == loan.Channel); // implicit conversion to string
 Assert.IsTrue(Channel.BankedWholesale == loan.Channel.EnumValue);
@@ -20,7 +20,7 @@ Assert.IsTrue(Channel.BankedWholesale == loan.Channel); // implicit conversion t
 It even supports string values that are not in the current list of options in case the enum doesn't contain all available options. In this case the object's enum value is `null` as it's not a value contained in the enum. You can see this in the unit test below.
 
 ```c#
-loan.Channel = "Future option";
+loan.Channel = "Future option"; // implicit conversion from string
 Assert.IsTrue("Future option" == loan.Channel.Value);
 Assert.IsTrue("Future option" == loan.Channel); // implicit conversion to string
 Assert.IsTrue(null == loan.Channel.EnumValue);
