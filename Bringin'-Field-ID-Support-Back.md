@@ -2,7 +2,7 @@
 
 If you were like me, when you discovered that you'd no longer be able to reference fields by their field id but only by their loan entity property you were deeply disappointed. For years we've been building applications with references to fields by field id's and suddenly we're supposed to switch over to these loan entity properties. For some small very specific applications that may make a lot of sense as you gain type safety but for most of our generic applications which have field id's baked into their configuration files or coming over in an http request this simply wouldn't work for us.
 
-With the release of 0.4.0, `EncompassRest` has finally added support field id support back! It was already there for batch updates but not for regular loan updates. Let's see what it looks like to set the value of a field by it's field id.
+With the release of 0.4.0, `EncompassRest` has finally added field id support back! It was already there for batch updates but not for regular loan updates. Let's see what it looks like to set the value of a field by it's field id.
 
 ##### Set field value
 
