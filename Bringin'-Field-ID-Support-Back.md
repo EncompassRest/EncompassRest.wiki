@@ -42,13 +42,13 @@ bool isEmpty = loan.Fields["1887"].IsEmpty; // Now a property
 ##### Get field description
 
 ```c#
-string description = loan.Fields["1887"].Description;
+string description = loan.Fields["1887"].Descriptor.Description;
 ```
 
 ##### Get field options
 
 ```c#
-var options = loan.Fields["1172"].Options;
+var options = loan.Fields["1172"].Descriptor.Options;
 ```
 
 ##### Check is read only
@@ -60,7 +60,7 @@ bool isReadOnly = loan.Fields["1887"].ReadOnly;
 ##### Get value type
 
 ```c#
-LoanFieldValueType valueType = loan.Fields["1887"].ValueType;
+LoanFieldValueType valueType = loan.Fields["1887"].Descriptor.ValueType;
 ```
 
 Custom fields and virtual fields are also supported.
@@ -71,4 +71,4 @@ Custom fields and virtual fields are also supported.
 
 The loan field mappings can be found at [LoanFields.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/LoanFields.json), [LoanFieldPatterns.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/LoanFieldPatterns.json), [VirtualFields.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/VirtualFields.json), and [VirtualFieldPatterns.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/VirtualFieldPatterns.json). These mapping files are embedded in the library so you don't need to include them separately.
 
-If you need to add or change a field mapping you can do so with the `LoanFields.FieldMappings` and `LoanFields.FieldPatternMappings` static properties. The model paths use the same syntax as the `FieldLockData` uses in order to support locking fields.
+If you need to add or change a field mapping you can do so with the `LoanFieldDescriptors.FieldMappings` and `LoanFieldDescriptors.FieldPatternMappings` static properties. The model paths use the same syntax as the `FieldLockData` uses in order to support locking fields.
