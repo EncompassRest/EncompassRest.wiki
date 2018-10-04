@@ -48,7 +48,7 @@ string description = loan.Fields["1887"].Descriptor.Description;
 ##### Get field options
 
 ```c#
-var options = loan.Fields["1172"].Descriptor.Options;
+ReadOnlyCollection<FieldOption> options = loan.Fields["1172"].Descriptor.Options;
 ```
 
 ##### Check is read only
