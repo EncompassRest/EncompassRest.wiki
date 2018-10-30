@@ -1,4 +1,4 @@
-### Bringin' Field ID Support Back
+### Field ID Support
 
 If you were like me, when you discovered that you'd no longer be able to reference fields by their field id but only by their loan entity property you were deeply disappointed. For years we've been building applications with references to fields by field id's and suddenly we're supposed to switch over to these loan entity properties. For some small very specific applications that may make a lot of sense as you gain type safety but for most of our generic applications which have field id's baked into their configuration files or coming over in an http request this simply wouldn't work for us.
 
@@ -10,7 +10,7 @@ With the release of 0.4.0, `EncompassRest` has finally added field id support ba
 loan.Fields["1887"].Value = DateTime.Today;
 ```
 
-That looks familiar. How about reading a field's value.
+That looks familiar with how things are done using the SDK. How about reading a field's value.
 
 ##### Get field value
 
@@ -23,7 +23,7 @@ int? numberOfUnits = loan.Fields["16"].ToInt32();
 bool? borrCoBorrMarried = loan.Fields["100"].ToBoolean();
 ```
 
-That's mostly the same, just adding `ToBoolean` and using the proper `.NET` names with `ToDateTime` and `ToInt32` instead of `ToDate` and `ToInt` respectively. Also, the method's return nullable versions of the types instead of using the type's default values when it's empty.
+That's mostly the same as the SDK, just adding `ToBoolean` and using the proper `.NET` names with `ToDateTime` and `ToInt32` instead of `ToDate` and `ToInt` respectively. Also, the method's return nullable versions of the types instead of using the type's default values when it's empty.
 
 Here're a few other things you can do.
 
