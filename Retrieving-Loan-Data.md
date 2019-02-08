@@ -4,7 +4,7 @@ There are two ways to retrieve loan data through the Encompass API's. The first 
 Retrieves the specified reporting database loan fields for multiple loans.
 
 ### Examples
-#### Retrieve loan data with one API call (may not include all loans in query if dataset is too large)
+#### Retrieve loan data with one API call
 ```C#
 var pipeline = await client.Pipeline.ViewPipelineAsync(
     new PipelineParameters(
@@ -18,6 +18,8 @@ foreach (var data in pipeline)
     var borrowerLastName = data.Fields["Fields.4002"];
 }
 ```
+
+**Note**: It may not include all loans in query if dataset is too large. You should specify a limit if you expect to exceed the default 1,000 loan limit in your results. The limit can be specified up to 25,000.
 
 #### Retrieve loan data through a pipeline cursor
 ```C#
@@ -39,6 +41,8 @@ for (var i = 0; i < cursor.Count;)
     }
 }
 ```
+
+**Note**: Ellie Mae limits you to having only 10 active cursors and will prevent you from creating additional ones until other cursors are marked for deletion which only occurs after 5 minutes of inactivity thus if you try to create more than 10 cursors within a 5 minute period you will get an API error. If this is a problem you should use the `ViewPipelineAsync` method instead.
 
 ## Loan Retrieval
 Retrieves the loan data for a single loan.
