@@ -67,7 +67,7 @@ Custom fields and virtual fields are also supported.
 
 ### How does it work
 
-`EncompassRest` uses mapping files generated from the loan schema which map field id's to their model paths. It then uses these model paths to get and set values to their respective loan entity properties. In addition to traditional field id's, it also supports field patterns such as `HUD0112`.
+`EncompassRest` uses mapping files generated from the loan schema which map field id's to their model paths. It then uses these model paths to get and set values to their respective loan entity properties. In addition to traditional field id's, it also supports all field patterns such as `HUD0112` except for the `DD####` asset fields due to implementation issues.
 
 The loan field mappings can be found at [LoanFields.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/LoanFields.json), [LoanFieldPatterns.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/LoanFieldPatterns.json), [VirtualFields.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/VirtualFields.json), and [VirtualFieldPatterns.json](https://github.com/EncompassRest/EncompassRest/blob/master/src/EncompassRest/VirtualFieldPatterns.json). These mapping files are embedded in the library so you don't need to include them separately.
 
