@@ -19,7 +19,7 @@ foreach (var data in pipeline)
 }
 ```
 
-**Note**: It may not include all loans in query if dataset is too large. You should specify a limit if you expect to exceed the default 1,000 loan limit in your results. The limit can be specified up to 25,000.
+**Note**: It may not include all loans in query if dataset is too large. You should explicitly specify a higher limit if you expect to exceed the default 1,000 loan limit in your results. The limit can be specified as up to 25,000.
 
 #### Retrieve loan data through a pipeline cursor
 ```C#
