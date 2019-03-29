@@ -13,8 +13,9 @@ ServicePointManager.DefaultConnectionLimit = maxConcurrency;
 ```
 
 ```c#
-private async Task BatchUpdateAsync(EncompassRestClient client, string[] loanGuids, int maxConcurrency)
+private async Task BatchUpdateAsync(EncompassRestClient client, string[] loanGuids)
 {
+    const int maxConcurrency = 25;
     var tasks = new List<Task>(maxConcurrency);
     for (var i = 0; i < loanGuids.Length; ++i)
     {
