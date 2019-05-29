@@ -1,6 +1,6 @@
-Instead of waiting for a single API request to complete before sending your next request you can send multiple requests at once. This can reduce processing time considerably and is a huge advantage of using the API's as opposed the SDK.
+Instead of waiting for a single API request to complete before sending your next request you can send multiple requests at once. This can reduce processing time considerably and is a huge advantage of using the API's as opposed to the SDK.
 
-The Encompass API's currently specify a max concurrency limit of 30 requests at a time per Encompass instance. You can find this in the X-Concurrency-Limit-Limit header of API responses.
+The Encompass API's currently specify a max concurrency limit of 30 requests at a time per Encompass instance. You can find this in the `X-Concurrency-Limit-Limit` header of API responses.
 
 It is therefore recommended to send less than 30 concurrent requests to the Encompass API's. In the example below I use 25.
 
@@ -15,7 +15,7 @@ ServicePointManager.DefaultConnectionLimit = maxConcurrency;
 ```c#
 private async Task BatchUpdateAsync(EncompassRestClient client, string[] loanGuids)
 {
-    const int maxConcurrency = 25;
+    var maxConcurrency = ServicePointManager.DefaultConnectionLimit;
     var tasks = new List<Task>(maxConcurrency);
     for (var i = 0; i < loanGuids.Length; ++i)
     {
@@ -24,7 +24,7 @@ private async Task BatchUpdateAsync(EncompassRestClient client, string[] loanGui
 
         // make updates to loan object
 
-        tasks.Add(client.Loans.UpdateLoanAsync(loan)); // put update request in queue
+        tasks.Add(client.Loans.UpdateLoanAsync(loan)); // add update request to queue
         if (tasks.Count == maxConcurrency || i == loanGuids.Length - 1)
         {
             await Task.WhenAll(tasks); // send requests
