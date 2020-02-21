@@ -65,6 +65,14 @@ LoanFieldValueType valueType = loan.Fields["1887"].Descriptor.ValueType;
 
 Custom fields and virtual fields are also supported.
 
+#### Borrower Pair Field Support
+
+Borrower pair field support is enabled by appending a # sign and the borrower pair index to the field id like so.
+
+```c#
+loan.Fields["4000#2"].Value = "Joe";
+```
+
 ### How does it work
 
 `EncompassRest` uses mapping files generated from the loan schema which map field id's to their model paths. It then uses these model paths to get and set values to their respective loan entity properties. In addition to traditional field id's, it also supports all field patterns such as `HUD0112`.
