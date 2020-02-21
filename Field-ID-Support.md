@@ -67,7 +67,7 @@ Custom fields and virtual fields are also supported.
 
 #### Borrower Pair Field Support
 
-Borrower pair field support is enabled by appending a # sign and the borrower pair index to the field id like so.
+Borrower pair field support is enabled by appending a # sign and the borrower pair number to the field id. The below will update the 2nd borrower pair's borrower first name to "Joe".
 
 ```c#
 loan.Fields["4000#2"].Value = "Joe";
