@@ -63,3 +63,14 @@ var borrowerLastName = loan.Fields["4002"].ToString();
 ```
 
 This will retrieve the entire loan so you may want to specify only the loan entities you need in the `GetLoanAsync` call.
+
+## Loan Field Reader
+Retrieves specific fields for a single loan as string values. Retrieving loan fields for a particular borrower pair is not possible through the field reader API.
+
+```C#
+// include 'using System.Linq;' at the top of the file
+var loanApis = client.Loans.GetLoanApis(loanGuid);
+var loanFields = await loanApis.FieldReader.GetLoanFieldValuesAsync("364", "4002");
+var loanNumber = loanFields.First(f => f.FieldId == "364").Value;
+var borrowerLastName = loanFields.First(f => f.FieldId == "4002").Value;
+```
